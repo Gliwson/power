@@ -130,13 +130,12 @@ class DefaultTaskServiceTest {
     void shouldBeAbleUpdateTask() {
         //given
         given(repository.findById(1L)).willReturn(Optional.of(task));
-        given(repository.save(task)).willReturn(task);
         given(mapperInterface.toDTO(task)).willReturn(taskDTO);
         //when
         TaskDTO result = service.update(createTaskDTO);
-        //then
+        //then (zapis przez dirty checking w @Transactional, bez jawnego save)
         then(repository).should().findById(anyLong());
-        then(repository).should().save(ArgumentMatchers.any());
+        then(repository).should(never()).save(ArgumentMatchers.any());
         then(mapperInterface).should().toDTO(ArgumentMatchers.any());
         assertThat(result.getPowerLoss(), is(taskDTO.getPowerLoss()));
     }
