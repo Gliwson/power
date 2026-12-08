@@ -1,7 +1,6 @@
 package pl.power.services.impl;
 
-import java.util.AbstractMap;
-import java.util.Map;
+import pl.power.calculator.PairCalculator;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
@@ -23,6 +22,7 @@ import pl.power.services.exception.PowerStationNotFoundException;
 import javax.transaction.Transactional;
 import java.math.BigDecimal;
 import java.util.Collection;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Log4j2
@@ -76,7 +76,7 @@ public class DefaultPowerStationService extends CrudAbstractService<PowerStation
         DateCalculator dateCalculator = new DateCalculator(date);
         return powerStationRepository.findAllOneSelect().stream()
                 .map(dateCalculator::subtractPowerLossFromPower)
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+                .collect(Collectors.toMap(PairCalculator::getKey, PairCalculator::getValue));
     }
 
     @Override

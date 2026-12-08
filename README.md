@@ -1,17 +1,18 @@
 # power
 
-REST API (Spring Boot 2.2, JPA, Liquibase) do ewidencji elektrowni i zdarzeń (awarie, remonty)
-z wyliczaniem dostępnej mocy. Rozbudowana wersja (Keycloak, Redis, RabbitMQ, frontend):
-[Power-mic](https://github.com/Gliwson/Power-mic); środowisko Docker: [docerk-compose-power](https://github.com/Gliwson/docerk-compose-power).
+REST API (Spring Boot 2.2, Java 8+, Liquibase, MySQL/H2) do zarządzania elektrowniami i zadaniami (ubytki mocy), z importem danych XML (REMIT UMM).
 
-Endpointy: `/powerstations`, `/tasks`.
+## Konfiguracja
 
-## Uruchomienie
+Profil `prod` (domyślny) wymaga MySQL i zmiennych środowiskowych:
 
-```bash
-./mvnw -Pdev spring-boot:run            # H2 w pliku, konsola: /console
-DB_USERNAME=... DB_PASSWORD=... ./mvnw spring-boot:run   # profil prod (domyślny), MySQL
-./mvnw -Pdev verify                     # testy (profil dev nie wymaga MySQL)
-```
+- `DB_PASSWORD` — hasło do bazy (wymagane),
+- `DB_USERNAME` — użytkownik (domyślnie `root`).
 
-Profil `prod` czyta `DB_URL` (opcjonalnie), `DB_USERNAME`, `DB_PASSWORD` ze zmiennych środowiskowych.
+Profil `dev` używa H2 (`-Dspring.profiles.active=dev`).
+
+## Budowanie
+
+    ./mvnw package        # testy wymagają dostępnej bazy dla contextLoads
+
+Projekt z 2020 r.; Spring Boot 2.2 jest po końcu wsparcia.

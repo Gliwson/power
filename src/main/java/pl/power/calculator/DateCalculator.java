@@ -1,7 +1,6 @@
 package pl.power.calculator;
 
-import java.util.AbstractMap;
-import java.util.Map;
+import pl.power.calculator.PairCalculator;
 import pl.power.domain.entity.PowerStation;
 import pl.power.domain.entity.Task;
 
@@ -20,11 +19,11 @@ public class DateCalculator {
         this.dateTime = LocalDate.parse(date, DateTimeFormatter.ISO_DATE);
     }
 
-    public Map.Entry<Long, BigDecimal> subtractPowerLossFromPower(PowerStation powerStation) {
+    public PairCalculator<Long, BigDecimal> subtractPowerLossFromPower(PowerStation powerStation) {
         BigDecimal bigDecimal = powerStation.getPower().multiply(new BigDecimal(24));
         Long id = powerStation.getId();
 
-        Map.Entry<Long, BigDecimal> decimalPair = new AbstractMap.SimpleImmutableEntry<>(id, bigDecimal);
+        PairCalculator<Long, BigDecimal> decimalPair = new PairCalculator<>(id, bigDecimal);
 
         for (Task t : powerStation.getTasks()) {
             LocalTime min = null;
@@ -57,7 +56,7 @@ public class DateCalculator {
             }
             BigDecimal result = decimalPair.getValue().subtract(t.getPowerLoss().multiply(hours));
             result = result.setScale(2, RoundingMode.HALF_UP);
-            decimalPair = new AbstractMap.SimpleImmutableEntry<>(id, result);
+            decimalPair = new PairCalculator<>(id, result);
         }
         return decimalPair;
     }
